@@ -1,2 +1,21 @@
-# ai-job-search-case
-AI × 秋招：用 DeepSeek Harness + DeepSeek API 搭建求职画像与岗位匹配流程的个人案例
+# AI × 秋招：把投递做成一套人机协作的匹配系统
+
+> 在线页面：**https://dannycsh.github.io/ai-job-search-case/**
+
+用 **DeepSeek Harness（创造模式）+ DeepSeek API**，把个人求职画像与秋招岗位逐条匹配：人负责发现机会与最终判断，AI 负责检索官网、解析 JD、检查专业限制并按投递限额生成候选。
+
+## 页面包含
+
+- 30 秒版本：背景、问题、工具、结果
+- 场景概况与工具选择
+- 每天 5–7 家的现实约束
+- 完整的人机协作流程
+- 200+ 家网申的结果与边界说明
+
+## 说明
+
+这是一次个人实践记录，不是严谨的对照实验；样本主要来自身边同学，岗位信息以企业官网为准，AI 推荐均经过人工复核。
+
+---
+
+本页使用 DeepSeek Harness 辅助搭建，采用纯静态 HTML，托管于 GitHub Pages。
