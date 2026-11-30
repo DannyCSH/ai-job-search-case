@@ -80,51 +80,6 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 }
 .skip-link:focus { top: 12px; }
 
-/* portfolio banner */
-.portfolio-bar {
-  display: block;
-  background: var(--green);
-  color: var(--paper);
-  border-bottom: 1px solid rgba(244, 241, 234, 0.14);
-  transition: background 0.2s ease;
-}
-.portfolio-bar:hover { background: var(--green-deep); }
-.portfolio-bar-inner {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 9px 32px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 12px;
-}
-.pb-tag {
-  flex: 0 0 auto;
-  padding: 2px 7px;
-  border: 1px solid rgba(242, 197, 169, 0.5);
-  color: #f2c5a9;
-  font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.12em;
-  line-height: 1.6;
-}
-.pb-text {
-  flex: 1;
-  color: rgba(246, 241, 230, 0.68);
-  line-height: 1.6;
-}
-.pb-text strong { color: #f6f1e6; font-weight: 500; }
-.pb-cta {
-  flex: 0 0 auto;
-  padding-bottom: 1px;
-  color: #f2c5a9;
-  font-size: 11.5px;
-  white-space: nowrap;
-  border-bottom: 1px solid rgba(242, 197, 169, 0.45);
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-.portfolio-bar:hover .pb-cta { color: #fff; border-color: #fff; }
-
 /* header */
 .site-header {
   position: sticky;
@@ -179,6 +134,20 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a:hover::after { right: 0; }
+.header-right { display: flex; align-items: center; gap: 26px; }
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2px;
+  font-size: 12px;
+  color: var(--accent);
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(198, 97, 58, 0.4);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.portfolio-link:hover { color: var(--ink); border-color: var(--ink); }
+.portfolio-link span { font-size: 11px; }
 
 /* hero */
 .hero {
@@ -575,15 +544,9 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 @media (max-width: 640px) {
   .header-inner { padding: 12px 20px; }
   .site-nav { display: none; }
+  .header-right { gap: 0; }
+  .portfolio-link { font-size: 11.5px; }
   .hero { padding: 54px 20px 48px; }
-  .portfolio-bar-inner {
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    padding: 9px 20px;
-  }
-  .pb-tag { order: 1; }
-  .pb-cta { order: 2; margin-left: auto; }
-  .pb-text { order: 3; flex: 1 1 100%; font-size: 11.5px; }
   .hero h1 { font-size: clamp(30px, 9.6vw, 50px); letter-spacing: -0.05em; }
   .lead-group { margin-top: 24px; }
   .lead { font-size: 15px; line-height: 1.95; }
@@ -665,23 +628,18 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 
-<a class="portfolio-bar" href="https://dannycsh.github.io/daniel-xu-portfolio" target="_blank" rel="noopener">
-  <span class="portfolio-bar-inner">
-    <span class="pb-tag">AI 作品集</span>
-    <span class="pb-text"><strong>AI 保障管家</strong> · 招小帮 · Remote Dev Agent 等 6 个项目</span>
-    <span class="pb-cta">查看完整作品集 <span aria-hidden="true">↗</span></span>
-  </span>
-</a>
-
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#top">AI 实践案例 <span>2026 秋招</span></a>
-    <nav class="site-nav" aria-label="页内导航">
-      <a href="#background">背景</a>
-      <a href="#tools">工具</a>
-      <a href="#workflow">流程</a>
-      <a href="#results">结果</a>
-    </nav>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="页内导航">
+        <a href="#background">背景</a>
+        <a href="#tools">工具</a>
+        <a href="#workflow">流程</a>
+        <a href="#results">结果</a>
+      </nav>
+      <a class="portfolio-link" href="https://dannycsh.github.io/daniel-xu-portfolio" target="_blank" rel="noopener">AI 作品集 <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </header>
 
