@@ -440,6 +440,7 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
   font-size: 15px;
   line-height: 1.9;
 }
+.mobile-block { display: inline; }
 
 /* snapshot */
 .snapshot { padding-top: 64px; }
@@ -970,6 +971,8 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
   .case-summary { font-size: 19px; }
   .case-metric strong { font-size: 38px; }
   .hero-base { display: grid; gap: 7px; margin-top: 42px; }
+  .hero-base .scroll-hint { justify-self: end; }
+  .mobile-block { display: block; }
   .hero-actions { flex-wrap: wrap; gap: 18px; }
   .section { padding: 64px 20px; }
   .section-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 34px; }
@@ -1163,7 +1166,7 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
       <div class="section-num">02 / TOOLING</div>
       <div>
         <p class="section-kicker">用了什么工具</p>
-        <h2 class="section-title">两个工具，各自解决一段瓶颈</h2>
+        <h2 class="section-title">两个工具，<span class="mobile-block">各自解决一段瓶颈</span></h2>
         <p class="section-intro">一个负责把流程搭起来并持续迭代，一个负责把大量岗位信息快速读完。</p>
       </div>
     </div>
