@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>用 AI 实现求职画像与秋招岗位的匹配｜AI 实践案例</title>
-<meta name="description" content="2026 秋招期间，用 DeepSeek Harness + DeepSeek API 搭建岗位匹配流程：AI 检索官网、解析 JD、检查专业限制并按投递限额推荐，累计网申 200+ 家企业。">
+<meta name="description" content="2026 秋招期间，用 DeepSeek Harness + DeepSeek API 搭建岗位匹配流程：AI 检索官网、解析 JD、检查专业限制并按投递限额推荐，在笔试、面试和实习的间隙累计网申 200+ 家企业。">
 <meta name="author" content="2026 秋招求职者">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://dannycsh.github.io/ai-job-search-case/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="用 AI 实现求职画像与秋招岗位的匹配">
-<meta property="og:description" content="DeepSeek Harness + DeepSeek API：人负责发现与判断，AI 负责检索、解析与初筛，累计网申 200+ 家企业。">
+<meta property="og:description" content="DeepSeek Harness + DeepSeek API：人负责发现与判断，AI 负责检索、解析与初筛，在笔试、面试和实习的间隙累计网申 200+ 家企业。">
 <meta property="og:url" content="https://dannycsh.github.io/ai-job-search-case/">
 <meta property="og:image" content="https://dannycsh.github.io/ai-job-search-case/og.png">
 <meta property="og:image:width" content="1200">
@@ -640,7 +640,7 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
     <h1>用 AI 实现求职画像<br>与秋招岗位的<span class="hl">匹配</span></h1>
 
     <div class="lead-group">
-      <p class="lead">秋招期间，我需要兼顾实习、生活和投递，每天最多只能手动翻看 5–7 家公司的 JD。秋招只有几个月，能投递的公司总数存在上限；而靠肉眼匹配岗位，藏在 JD 深处的要求又很容易漏掉。</p>
+      <p class="lead">秋招期间，我需要兼顾实习、生活和投递。能完整投递的日子，一天最多也只能手动翻看 5–7 家公司的 JD；更多时候，笔试、面试和实习把时间占满，一天下来一家也投不了。秋招只有几个月，能投递的公司总数存在上限；而靠肉眼匹配岗位，藏在 JD 深处的要求又很容易漏掉。</p>
       <p class="lead">我用 <strong>DeepSeek Harness + DeepSeek API</strong> 搭了一套岗位匹配流程：人负责发现机会和最终判断，AI 负责检索官网、解析 JD、检查专业限制并按投递限额推荐。最终在金融、制造业、互联网累计网申 200+ 家企业。</p>
     </div>
 
@@ -652,6 +652,10 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
       <div class="fact">
         <dt>求职方向</dt>
         <dd>AI 产品运营 · 一二级投研</dd>
+      </div>
+      <div class="fact">
+        <dt>投递节奏</dt>
+        <dd>非每日；穿插在笔试、面试和实习之间</dd>
       </div>
       <div class="fact">
         <dt>结果</dt>
@@ -669,16 +673,18 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 
     <div class="two-col">
       <div class="body-copy reveal">
-        <p class="first">从传统意义上看，秋招应该海投。但秋招刚开始时，我需要兼顾实习、生活和秋招本身。现实产能是：每天手动翻看 5–7 家公司的相关 JD，并完成投递。秋招只有几个月，这意味着我能投递的公司总数存在上限——不是我愿不愿意投，而是时间只允许我投这么多。</p>
+        <p class="first">从传统意义上看，秋招应该海投。但秋招刚开始时，我需要兼顾实习、生活和秋招本身。现实情况是：在能完整投递的日子里，我一天最多手动翻看 5–7 家公司的相关 JD 并完成投递。</p>
+        <p>但秋招并不只是投递。笔试、面试和实习经常把整块时间切碎，很多天我一家也投不了。秋招只有几个月，这意味着我能投递的公司总数存在上限——不是我愿不愿意投，而是时间只允许我投这么多。</p>
         <p>另一个损耗更隐蔽：我自己匹配岗位时，本质上是在用肉眼捕捉关键词。有些要求藏在 JD 的正文深处，扫过去就漏了；等投完才发现不合适，名额已经用掉。</p>
         <p>我在之前的实习中积累了一些 AI 使用经验，于是想试试：能不能把「读 JD、对画像、查限制」交给 AI，把有限的人力留给发现机会和最终决策。</p>
       </div>
 
       <aside class="constraints reveal" aria-label="当时的现实约束">
-        <p class="aside-title">当时的三条约束</p>
+        <p class="aside-title">当时的四条约束</p>
         <ul>
           <li><strong>时间</strong><span>实习、生活、秋招并行，完整时间块被切碎</span></li>
-          <li><strong>产能</strong><span>每天 5–7 家，翻 JD 加完成投递</span></li>
+          <li><strong>产能</strong><span>能投的日子 5–7 家，翻 JD 加完成投递</span></li>
+          <li><strong>中断</strong><span>笔试、面试、实习优先，很多天无法投递</span></li>
           <li><strong>名额</strong><span>可投公司总数有上限，试错成本高</span></li>
         </ul>
         <p class="aside-note">当产能有限、信息又不完整时，继续堆时间不是解法。<em>改变匹配方式才是。</em></p>
@@ -697,16 +703,16 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
       <article class="tool reveal">
         <h3>DeepSeek Harness</h3>
         <p class="tool-sub">创造模式 · 流程载体</p>
-        <p>我把简历、求职画像、每天的公司清单和匹配规则都放进 Harness：它检索官网岗位、解析 JD、执行匹配，并按投递限额生成推荐。创造模式的好处是，我可以不断根据实际结果给它反馈，改规则、改流程，让它下一轮更贴近我的判断。个人体感上，效果优于 Claude Code。</p>
+        <p>我把简历、求职画像、公司清单和匹配规则都放进 Harness：它检索官网岗位、解析 JD、执行匹配，并按投递限额生成推荐。创造模式的好处是，我可以不断根据实际结果给它反馈，改规则、改流程，让它下一轮更贴近我的判断。个人体感上，效果优于 Claude Code。</p>
       </article>
       <article class="tool reveal">
         <h3>DeepSeek API</h3>
         <p class="tool-sub">批量解析 · 速度与成本</p>
-        <p>秋招期间要读的岗位和 JD 数量很大，靠人工复制粘贴不现实。DeepSeek API 速度快、性价比高，适合承担检索结果的解析、关键词抽取和批量匹配，让整套流程可以每天稳定跑一遍。</p>
+        <p>秋招期间要读的岗位和 JD 数量很大，靠人工复制粘贴不现实。DeepSeek API 速度快、性价比高，适合承担检索结果的解析、关键词抽取和批量匹配，让整套流程可以在有限的时间窗口里稳定跑完。</p>
       </article>
     </div>
 
-    <p class="note reveal">没有只开一个聊天窗口，是因为这件事每天都要跑：规则要复用，结果要能复盘，推荐要能对比。需要的是一条流程，而不是一次问答。</p>
+    <p class="note reveal">没有只开一个聊天窗口，是因为这件事要反复跑：规则要复用，结果要能复盘，推荐要能对比。需要的是一条流程，而不是一次问答。</p>
   </section>
 
   <section class="section" id="workflow">
@@ -749,8 +755,8 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
         <span class="num">01</span>
         <div class="step-content">
           <span class="tag tag-human">人工</span>
-          <h3>每天找「新开 / 将截止」的公司</h3>
-          <p>我会在<strong>小红书和不同学校的就业公众号</strong>上，手动寻找当天新开或即将截止的公司清单。这是流程的输入端，哪些信息值得进入下一轮，由我判断。</p>
+          <h3>持续关注「新开 / 将截止」的公司</h3>
+          <p>我会在<strong>小红书和不同学校的就业公众号</strong>上，持续关注当天新开或即将截止的公司清单。这是流程的输入端，哪些信息值得进入下一轮，由我判断。</p>
         </div>
       </li>
       <li class="reveal">
@@ -782,7 +788,7 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
         <div class="step-content">
           <span class="tag tag-human">人工</span>
           <h3>审核、取舍、填网申</h3>
-          <p>现在每天早上跑一遍：筛出当天新开和即将关闭的岗位，快速匹配 JD，然后在面试和笔试之余审核推荐、填写网申。</p>
+          <p>在能投递的日子里，我会跑一遍流程：筛出当天新开和即将关闭的岗位，快速匹配 JD，然后在面试和笔试之余审核推荐、填写网申。</p>
         </div>
       </li>
     </ol>
@@ -800,16 +806,16 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
         <div class="stat"><strong>200<sup>+</sup></strong><span>累计网申企业</span></div>
         <div class="stat"><strong>3<sup>×</sup></strong><span>按限额生成候选</span></div>
         <div class="stat"><strong>2</strong><span>人工把关节点</span></div>
-        <div class="stat"><strong>1</strong><span>套每日运行流程</span></div>
+        <div class="stat"><strong>1</strong><span>套可复用流程</span></div>
       </div>
 
       <div class="results-copy reveal">
-        <p>截至 2026 年 11 月，我在<strong>金融、制造业、互联网</strong>三个方向累计网申 200+ 家企业（不包含 BOSS 直聘等招聘软件上的投递）。这个数量高于我身边同学；需要说明的是，我能获得的样本只有身边同学，无法代表更大范围。</p>
+        <p>截至 2026 年 11 月，我在<strong>金融、制造业、互联网</strong>三个方向累计网申 200+ 家企业（不包含 BOSS 直聘等招聘软件上的投递）。这个数字不是按「每天 5–7 家」线性堆出来的：笔试、面试和实习经常占满整天，很多天我一家也投不了；能坐下来筛岗位、填网申的，往往只有零散的几个小时。200+ 家，是我在这些不连续的时间窗口里尽量投出来的结果，也基本占满了我能挤出的投递时间。这个数量高于我身边同学；需要说明的是，我能获得的样本只有身边同学，无法代表更大范围。</p>
         <p>比数量更重要的是匹配质量。随着我不断给反馈，DeepSeek Harness 的推荐结果<strong>越来越符合我的心意</strong>——它逐渐理解我真正会投的是什么，而不只是关键词表面上像什么。</p>
         <p>这也让我更确定一件事：AI 在求职里最有价值的位置，不是替我写一段漂亮的话，而是帮我处理那些重复、琐碎、但直接影响判断质量的信息工作。</p>
       </div>
 
-      <p class="closing reveal">这套流程现在仍在每天早上运行。它没有替我做决定，但让我在同样的时间里，看到了更多、判断得更准。</p>
+      <p class="closing reveal">这套流程现在仍在运行：有空档就筛岗位，能投的时候尽量多投。它没有替我做决定，但让我在同样的时间里，看到了更多、判断得更准。</p>
       <p class="footnote reveal">说明：这是一次个人实践，不是严谨的对照实验；样本主要来自身边同学；岗位信息以企业官网为准；AI 推荐均经过人工复核，不替代最终判断。</p>
     </div>
   </section>
