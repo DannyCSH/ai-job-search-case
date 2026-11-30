@@ -64,6 +64,7 @@ body::before {
 }
 ::selection { background: var(--accent); color: #fff; }
 a { color: inherit; text-decoration: none; }
+blockquote { margin: 0; }
 img { max-width: 100%; display: block; }
 p { margin: 0; text-wrap: pretty; }
 strong { font-weight: 600; }
@@ -430,6 +431,7 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 .section-intro {
   max-width: 740px;
@@ -702,6 +704,9 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
   overflow-x: auto;
   background: var(--card);
 }
+.flow-hint {
+  display: none;
+}
 .flow-node {
   flex: 1 0 145px;
   padding: 15px 16px 14px;
@@ -964,7 +969,7 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
   .case-card { padding: 24px 22px 22px; box-shadow: 10px 10px 0 rgba(16, 79, 69, 0.08); }
   .case-summary { font-size: 19px; }
   .case-metric strong { font-size: 38px; }
-  .hero-base { margin-top: 42px; }
+  .hero-base { display: grid; gap: 7px; margin-top: 42px; }
   .hero-actions { flex-wrap: wrap; gap: 18px; }
   .section { padding: 64px 20px; }
   .section-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 34px; }
@@ -982,6 +987,15 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
   .step-body h3 { margin-top: 8px; }
   .callout-grid { grid-template-columns: 1fr; }
   .flow-ribbon { margin-left: -20px; margin-right: -20px; border-left: none; border-right: none; }
+  .flow-hint {
+    display: block;
+    margin: 0 0 8px;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
   .results { padding: 64px 0 58px; }
   .results-inner { padding: 0 20px; }
   .stats { grid-template-columns: 1fr 1fr; }
@@ -1062,7 +1076,7 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
           <span>2026.11</span>
         </div>
         <p class="case-label">ONE-LINE SUMMARY</p>
-        <p class="case-summary">把「人找岗位」，变成一条可每天运行、可持续迭代的匹配流水线。</p>
+        <p class="case-summary">把「人找岗位」，<br>变成一条每天运行、<br>持续迭代的匹配流水线。</p>
         <div class="case-metrics">
           <div class="case-metric">
             <strong>200<sup>+</sup></strong>
@@ -1228,6 +1242,7 @@ sup { font-size: 0.46em; vertical-align: super; line-height: 0; }
       </div>
     </div>
 
+    <p class="flow-hint">左右滑动查看完整流程 →</p>
     <div class="flow-ribbon reveal" aria-label="流程总览">
       <div class="flow-node human"><span class="who">HUMAN / 01</span><span class="what">发现机会</span></div>
       <div class="flow-node ai"><span class="who">AI / 02</span><span class="what">检索官网</span></div>
