@@ -80,14 +80,50 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 }
 .skip-link:focus { top: 12px; }
 
-.progress {
-  position: fixed;
-  inset: 0 auto auto 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  z-index: 120;
+/* portfolio banner */
+.portfolio-bar {
+  display: block;
+  background: var(--green);
+  color: var(--paper);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+  transition: background 0.2s ease;
 }
+.portfolio-bar:hover { background: var(--green-deep); }
+.portfolio-bar-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 9px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+}
+.pb-tag {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(242, 197, 169, 0.5);
+  color: #f2c5a9;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+.pb-text {
+  flex: 1;
+  color: rgba(246, 241, 230, 0.68);
+  line-height: 1.6;
+}
+.pb-text strong { color: #f6f1e6; font-weight: 500; }
+.pb-cta {
+  flex: 0 0 auto;
+  padding-bottom: 1px;
+  color: #f2c5a9;
+  font-size: 11.5px;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(242, 197, 169, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.portfolio-bar:hover .pb-cta { color: #fff; border-color: #fff; }
 
 /* header */
 .site-header {
@@ -540,6 +576,14 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
   .header-inner { padding: 12px 20px; }
   .site-nav { display: none; }
   .hero { padding: 54px 20px 48px; }
+  .portfolio-bar-inner {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 9px 20px;
+  }
+  .pb-tag { order: 1; }
+  .pb-cta { order: 2; margin-left: auto; }
+  .pb-text { order: 3; flex: 1 1 100%; font-size: 11.5px; }
   .hero h1 { font-size: clamp(30px, 9.6vw, 50px); letter-spacing: -0.05em; }
   .lead-group { margin-top: 24px; }
   .lead { font-size: 15px; line-height: 1.95; }
@@ -606,7 +650,7 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 @media print {
   @page { margin: 16mm; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  body::before, .site-header, .progress, .skip-link { display: none !important; }
+  body::before, .site-header, .skip-link { display: none !important; }
   .hero { padding-top: 20px; }
   .hero h1 { font-size: 30pt; }
   .results { background: #fff !important; color: #000 !important; }
@@ -620,7 +664,14 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
-<div class="progress" aria-hidden="true"></div>
+
+<a class="portfolio-bar" href="https://dannycsh.github.io/daniel-xu-portfolio" target="_blank" rel="noopener">
+  <span class="portfolio-bar-inner">
+    <span class="pb-tag">AI 作品集</span>
+    <span class="pb-text"><strong>AI 保障管家</strong> · 招小帮 · Remote Dev Agent 等 6 个项目</span>
+    <span class="pb-cta">查看完整作品集 <span aria-hidden="true">↗</span></span>
+  </span>
+</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -832,25 +883,6 @@ sup { font-size: 0.48em; vertical-align: super; line-height: 0; }
 document.documentElement.classList.add('js');
 
 (function () {
-  var progress = document.querySelector('.progress');
-  var ticking = false;
-
-  function updateProgress() {
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    var value = max > 0 ? (window.scrollY / max) * 100 : 0;
-    progress.style.width = Math.min(100, Math.max(0, value)) + '%';
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', function () {
-    if (!ticking) {
-      window.requestAnimationFrame(updateProgress);
-      ticking = true;
-    }
-  }, { passive: true });
-  updateProgress();
-
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
